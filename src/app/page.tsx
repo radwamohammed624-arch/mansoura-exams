@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BookOpenCheck, Search, ShieldCheck, Upload } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AuthNav } from "@/components/auth-nav";
 
 const features = [
   {
@@ -20,6 +21,9 @@ const features = [
   },
 ];
 
+const navLink =
+  "rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800";
+
 export default function Home() {
   return (
     <div className="min-h-screen">
@@ -27,34 +31,18 @@ export default function Home() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
             🌱 بنك الامتحانات
-          
           </span>
-            <Link
-              href="/exams"
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
+          <nav className="flex items-center gap-2">
+            <Link href="/exams" className={navLink}>
               الامتحانات
             </Link>
-
-          <nav className="flex items-center gap-2">
-            <Link
-              href="/subjects"
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
+            <Link href="/subjects" className={navLink}>
               المواد
             </Link>
-            <Link
-              href="/upload"
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
+            <Link href="/upload" className={navLink}>
               ارفع امتحان
             </Link>
-            <Link
-              href="/login"
-              className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
-            >
-              تسجيل الدخول
-            </Link>
+            <AuthNav />
             <ThemeToggle />
           </nav>
         </div>
